@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Websites</title>
+  <title>Profile</title>
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="complete.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,10 +14,24 @@
 <body>
   <button id="adminToggle" class="admin-btn" type="button">Admin</button>
 
+  <header class="profile">
+    <div class="wrap profile-inner">
+      <img id="pAvatar" class="avatar" width="120" height="120" alt="">
+      <div class="profile-main">
+        <h1 class="wordmark name" id="pName">Profile</h1>
+        <p class="headline" id="pHeadline"></p>
+        <p class="location" id="pLocation"></p>
+        <div class="profile-links" id="pLinks"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap" id="pSections"></div>
+
   <main class="websites">
     <div class="section-bar">
       <div class="wrap bar-inner">
-        <h2>Websites <span class="count" id="siteCount"></span></h2>
+        <h2>Projects <span class="count" id="siteCount"></span></h2>
         <div class="admin-tools" id="adminTools" hidden>
           <button id="addWebsiteButton" class="btn btn-primary" type="button">+ Add website</button>
           <button id="importButton" class="btn btn-ghost" type="button">Import old sites</button>
@@ -119,6 +133,7 @@
     </form>
   </dialog>
 
+  <script src="profile.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
