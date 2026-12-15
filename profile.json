@@ -1,20 +1,7 @@
 {
   "name": "owner210",
-  "headline": "Web developer · Building small, useful websites",
-  "location": "Davenport, Iowa",
   "github": "owner210",
-  "about": "I build small, useful websites and ship them as static pages. I also contribute to open source on GitHub.",
-  "experience": [],
-  "education": [],
-  "skills": ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-  "contributions": [
-    {
-      "repo": "cgeo/cgeo.github.io",
-      "role": "Contributor",
-      "title": "Fix minor grammar and pluralization in development.md",
-      "summary": "Merged pull request correcting grammar in the c:geo developer documentation.",
-      "pr": "https://github.com/cgeo/cgeo.github.io/pull/360",
-      "date": "2026-12-14"
-    }
+  "badges": [
+    { "label": "Contributor", "icon": "merge", "href": "https://github.com/cgeo/cgeo.github.io/pull/360", "title": "Merged a pull request in cgeo/cgeo.github.io" }
   ]
 }

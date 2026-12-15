@@ -181,36 +181,17 @@ input[type=file].field { padding: 9px 12px; font-size: 12px; }
 }
 
 /* Profile */
-.profile { padding: clamp(72px, 12vh, 110px) 0 clamp(28px, 5vh, 48px); }
-.profile-inner { display: flex; align-items: center; gap: clamp(20px, 4vw, 40px); flex-wrap: wrap; }
-.avatar, .avatar-initial {
-  width: 120px; height: 120px; border-radius: 50%; flex-shrink: 0;
-  border: 2px solid var(--ink); object-fit: cover; background: var(--tile);
+.profile { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: clamp(64px, 11vh, 100px) var(--gutter) 36px; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-strong); background: var(--tile); }
+.name { font: 500 1.15rem/1.2 var(--serif); overflow-wrap: anywhere; text-align: center; }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--panel);
+  color: var(--ink); font: 500 12px var(--mono); text-decoration: none;
 }
-.avatar-initial { display: grid; place-items: center; font: 400 3.4rem/1 var(--serif); }
-.wordmark.name { font-size: clamp(2rem, 7vw, 3.6rem); padding: 0.1em 0.6em 0.16em; overflow-wrap: anywhere; }
-.headline { margin-top: 18px; font-size: 1rem; max-width: 36rem; }
-.location { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-.profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-
-.p-section { border-top: 1px solid var(--line); padding-block: 28px; }
-.p-section h2 { font: 500 1.6rem/1.1 var(--serif); margin-bottom: 18px; }
-.about { max-width: 42rem; color: var(--ink); }
-.sub { color: var(--muted); font-size: 0.85rem; }
-.entries { display: grid; gap: 20px; }
-.entry h3, .contrib h3 { font: 500 1.25rem/1.25 var(--serif); }
-.skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-.skills li { border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 14px; font-size: 0.85rem; }
-
-.contribs { display: grid; gap: 16px; max-width: 46rem; }
-.contrib { background: var(--panel); border: 1px solid var(--line); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-.contrib:hover { border-color: var(--line-strong); }
-.contrib-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.repo-name { color: var(--muted); font-size: 0.85rem; text-decoration: none; overflow-wrap: anywhere; }
-.repo-name:hover { color: var(--ink); text-decoration: underline; }
-.badge-merged { border: 1px solid #a78bfa; color: #c4b5fd; font: 600 0.7rem var(--mono); padding: 3px 8px; border-radius: 4px; }
-.contrib-meta { color: var(--muted); font-size: 0.8rem; }
-.contrib-meta:empty { display: none; }
-.verified { color: var(--muted); font-size: 0.8rem; }
+.badge svg { width: 14px; height: 14px; color: #c4b5fd; }
+.badge:hover { border-color: var(--ink); }
+.gh-link { gap: 8px; margin-top: 4px; }
+.gh-link svg { width: 16px; height: 16px; }
 .websites { border-top: 1px solid var(--line); }
-@media (max-width: 560px) { .profile-inner { flex-direction: column; align-items: flex-start; } }

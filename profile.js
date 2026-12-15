@@ -1,92 +1,40 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const fmt = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  const link = (href, text, cls) => { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
-
-  function section(title, body) {
-    const s = el('section', 'p-section');
-    s.append(el('h2', null, title), body);
+  const NS = 'http://www.w3.org/2000/svg';
+  const ICONS = {
+    merge: 'M6 3v12M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 3a3 3 0 1 0 0 0zM18 9a3 3 0 1 0 0 0zM18 9a9 9 0 0 1-9 9',
+    github: 'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5.1 0c1.9-1.3 2.8-1 2.8-1 .6 1.400.2 2.400.1 2.700a3.900 3.900 0 0 1 1 2.700c0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.800v2.700c0 .3.200.6.700.5A10 10 0 0 0 12 2z'
+  };
+  function icon(name) {
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', ICONS[name] || ICONS.merge);
+    if (name === 'github') p.setAttribute('fill', 'currentColor');
+    else { p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '2'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); }
+    s.append(p);
     return s;
   }
-  function entries(list, a, b, c) {
-    const box = el('div', 'entries');
-    list.forEach((x) => {
-      const e = el('div', 'entry');
-      e.append(el('h3', null, x[a]), el('p', 'sub', [x[b], x[c]].filter(Boolean).join(', ')));
-      if (x.text) e.append(el('p', null, x.text));
-      box.append(e);
-    });
-    return box;
-  }
-
-  function contribCard(c) {
-    const card = el('article', 'contrib');
-    const head = el('div', 'contrib-head');
-    head.append(link('https://github.com/' + c.repo, c.repo, 'repo-name'), el('span', 'badge-merged', 'Merged'));
-    card.append(head, el('h3', null, c.title), el('p', 'sub', c.role + ' · ' + fmt(c.date)), el('p', null, c.summary));
-    const meta = el('p', 'contrib-meta');
-    meta.dataset.repo = c.repo;
-    const actions = el('div', 'card-actions');
-    actions.append(link(c.pr, 'View pull request', 'btn btn-primary btn-small'), link('https://github.com/' + c.repo, 'View repo', 'btn btn-ghost btn-small'));
-    card.append(meta, actions);
-    return card;
-  }
-
-  // Live check against GitHub's public API; falls back to profile.json if it fails.
-  async function enrich(p) {
-    try {
-      const r = await fetch('https://api.github.com/repos/' + p.contributions[0].repo);
-      if (!r.ok) return;
-      const d = await r.json();
-      document.querySelectorAll('.contrib-meta').forEach((m) => {
-        if (m.dataset.repo === d.full_name) m.textContent = [d.language, '★ ' + d.stargazers_count, d.forks_count + ' forks'].filter(Boolean).join(' · ');
-      });
-    } catch { /* offline or rate-limited: keep static details */ }
-    try {
-      const q = encodeURIComponent('repo:' + p.contributions[0].repo + ' author:' + p.github + ' type:pr is:merged');
-      const r = await fetch('https://api.github.com/search/issues?q=' + q + '&per_page=1');
-      if (!r.ok) return;
-      const d = await r.json();
-      if (typeof d.total_count === 'number' && d.total_count > 0) {
-        const n = $('prCount'); n.textContent = d.total_count + ' merged pull request' + (d.total_count === 1 ? '' : 's') + ' verified on GitHub';
-        n.hidden = false;
-      }
-    } catch { /* ignore */ }
-  }
-
   async function init() {
     let p;
     try { p = await (await fetch('profile.json', { cache: 'no-cache' })).json(); } catch { return; }
-    document.title = p.name + ' – Profile';
+    document.title = p.name;
     $('pName').textContent = p.name;
-    $('pHeadline').textContent = p.headline || '';
-    $('pLocation').textContent = p.location || '';
     const av = $('pAvatar');
-    av.alt = '';
-    av.src = 'https://github.com/' + encodeURIComponent(p.github) + '.png?size=240';
-    av.addEventListener('error', () => { av.replaceWith(Object.assign(el('span', 'avatar-initial', p.name.charAt(0).toUpperCase()))); });
-    const links = $('pLinks');
-    links.append(link('https://github.com/' + p.github, 'GitHub profile', 'btn btn-primary'));
-
-    const root = $('pSections');
-    if (p.about) root.append(section('About', el('p', 'about', p.about)));
-    if (p.contributions && p.contributions.length) {
-      const wrap = el('div', 'contribs');
-      p.contributions.forEach((c) => wrap.append(contribCard(c)));
-      const count = el('p', 'verified'); count.id = 'prCount'; count.hidden = true;
-      wrap.append(count);
-      root.append(section('Open source contributions', wrap));
-    }
-    if (p.experience && p.experience.length) root.append(section('Experience', entries(p.experience, 'title', 'company', 'dates')));
-    if (p.education && p.education.length) root.append(section('Education', entries(p.education, 'school', 'degree', 'dates')));
-    if (p.skills && p.skills.length) {
-      const ul = el('ul', 'skills');
-      p.skills.forEach((s) => ul.append(el('li', null, s)));
-      root.append(section('Skills', ul));
-    }
-    if (p.contributions && p.contributions.length) enrich(p);
+    av.src = 'https://github.com/' + encodeURIComponent(p.github) + '.png?size=200';
+    av.addEventListener('error', () => av.remove());
+    const row = $('pBadges');
+    (p.badges || []).forEach((b) => {
+      const a = document.createElement('a');
+      a.className = 'badge'; a.href = b.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      if (b.title) a.title = b.title;
+      a.append(icon(b.icon), document.createTextNode(b.label));
+      row.append(a);
+    });
+    const gh = $('pGithub');
+    gh.href = 'https://github.com/' + encodeURIComponent(p.github);
+    gh.prepend(icon('github'));
   }
   init();
 })();

@@ -15,23 +15,16 @@
   <button id="adminToggle" class="admin-btn" type="button">Admin</button>
 
   <header class="profile">
-    <div class="wrap profile-inner">
-      <img id="pAvatar" class="avatar" width="120" height="120" alt="">
-      <div class="profile-main">
-        <h1 class="wordmark name" id="pName">Profile</h1>
-        <p class="headline" id="pHeadline"></p>
-        <p class="location" id="pLocation"></p>
-        <div class="profile-links" id="pLinks"></div>
-      </div>
-    </div>
+    <img id="pAvatar" class="avatar" width="96" height="96" alt="">
+    <h1 class="name" id="pName"></h1>
+    <div class="badges" id="pBadges"></div>
+    <a id="pGithub" class="btn btn-ghost gh-link" target="_blank" rel="noopener noreferrer">GitHub</a>
   </header>
-
-  <div class="wrap" id="pSections"></div>
 
   <main class="websites">
     <div class="section-bar">
       <div class="wrap bar-inner">
-        <h2>Projects <span class="count" id="siteCount"></span></h2>
+        <h2>Websites <span class="count" id="siteCount"></span></h2>
         <div class="admin-tools" id="adminTools" hidden>
           <button id="addWebsiteButton" class="btn btn-primary" type="button">+ Add website</button>
           <button id="importButton" class="btn btn-ghost" type="button">Import old sites</button>
